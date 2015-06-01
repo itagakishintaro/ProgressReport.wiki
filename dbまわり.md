@@ -5,6 +5,10 @@ rails g model User name:string email:string
 bundle exec rake db:migrate
 ```
 
+# DB初期化
+
+`rake db:migrate:reset`
+
 # 初期データ投入
 
 `db/seeds.rb`にcreateとか書いて、`rake db:seed`で実行。
