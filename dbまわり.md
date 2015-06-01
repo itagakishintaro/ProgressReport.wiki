@@ -5,9 +5,14 @@ rails g model User name:string email:string
 bundle exec rake db:migrate
 ```
 
+# 初期データ投入
+
+`db/seeds.rb`にcreateとか書いて、`rake db:seed`で実行。
+
 # テストデータ投入
 
 test/fixtures 配下。
+※rspecにして、test配下けしちゃった。。。
 
 ```
 rake db:fixtures:load [FIXTURES=フィクスチャファイル名 RAILS_ENV=環境]
