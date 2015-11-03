@@ -38,3 +38,10 @@ change_table tname do |t|
   definitions
 end
 ```
+
+# Postgresqlの設定
+# http://tkm9.hateblo.jp/entry/2015/02/17/210353
+
+```postgresql.conf
+bytea_output = 'escape'
+```
