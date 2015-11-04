@@ -16,20 +16,16 @@ docker rmi $(docker images | awk '/^<none>/ { print $3 }')
 docker build -t itagakishintaro/pr ~/pr-on-docker
 ```
 
-# 8000ポートを80にフォワード
-
-```
-docker run -itd -p 8000:80 --name pr itagakishintaro/pr
-```
-
 # bashでコンテナにアクセス
 
+参考：http://qiita.com/yunano/items/9637ee21a71eba197345
+
 ```
-docker run -it --name pr itagakishintaro/pr /bin/bash
+docker run --privileged -d -p 80:80 --name pr itagakishintaro/pr /sbin/init
+docker exec -it pr /bin/bash
 docker start/stop/attach pr
 ```
 
 
 
 
-http://qiita.com/yunano/items/9637ee21a71eba197345
