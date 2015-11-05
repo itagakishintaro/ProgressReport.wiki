@@ -28,4 +28,21 @@ docker start/stop/attach pr
 
 
 
+#! /bin/bash
 
+# backup
+cp -rf ProgressReport ProgressReport`date +%Y%m%d_%H%M%S`
+cd /home/pr-admin/ProgressReport
+
+# git
+git reset --hard
+git pull
+cp /home/pr-admin/database.yml /home/pr-admin/ProgressReport/config/database.yml
+
+# bundle
+bundle install
+bundle update
+bundle exec rake db:migrate
+
+# httpd
+su -c "service httpd restart"
