@@ -29,6 +29,7 @@ rake db:fixtures:load [FIXTURES=フィクスチャファイル名 RAILS_ENV=環�
 ```
 rails g migration AddFieldToTable field
 rails g migration RemoveFieldToTable field
+rails g migration ChangeColumnToTable
 ```
 
 ## テーブル定義変更
@@ -36,6 +37,18 @@ rails g migration RemoveFieldToTable field
 ```
 change_table tname do |t|
   definitions
+end
+```
+
+## その他（defaultの追加など）
+
+http://qiita.com/zaru/items/cde2c46b6126867a1a64
+
+```
+class ChangeColumnToTable < ActiveRecord::Migration
+  def change
+    change_column :テーブル, :カラム, :型, default: "デフォルト値"
+  end
 end
 ```
 
